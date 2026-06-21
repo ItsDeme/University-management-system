@@ -1,0 +1,320 @@
+# University Management System
+
+## Project Overview
+
+The University Management System is a full-stack web application developed using the MERN stack (MongoDB, Express.js, React.js, and Node.js). The system simulates a real-world university course registration and management platform where students, professors, and administrators have different permissions and responsibilities.
+
+The project was developed as a final course project to demonstrate backend development, database design, REST API implementation, authentication, authorization, and frontend-backend integration.
+
+---
+
+## Objectives
+
+The main objective of this project is to provide a centralized platform for managing university courses and enrollments while implementing secure role-based access control.
+
+The system allows:
+
+* Students to browse and enroll in courses.
+* Professors to create and manage their courses.
+* Administrators to manage users and courses across the entire system.
+
+---
+
+## Technologies Used
+
+### Backend
+
+* Node.js
+* Express.js
+* MongoDB
+* Mongoose
+* JSON Web Tokens (JWT)
+* bcrypt.js
+
+### Frontend
+
+* React.js
+* Axios
+* React Hooks
+
+### Development Tools
+
+* MongoDB Compass
+* Postman
+* Git
+* GitHub
+* Visual Studio Code
+
+---
+
+## System Architecture
+
+The application follows a client-server architecture:
+
+### Frontend
+
+The frontend is developed using React and provides dashboards for different user roles.
+
+### Backend
+
+The backend is built with Express.js and exposes RESTful APIs for authentication, user management, course management, and enrollments.
+
+### Database
+
+MongoDB is used as the database management system. Mongoose is used for schema design and database interaction.
+
+---
+
+## User Roles
+
+### Student
+
+Students can:
+
+* Log into the system.
+* View available courses.
+* Enroll in courses.
+* View courses they are enrolled in.
+
+### Professor
+
+Professors can:
+
+* Log into the system.
+* Create courses.
+* Delete courses they own.
+* View students enrolled in their courses.
+
+### Administrator
+
+Administrators can:
+
+* Create users.
+* Delete users.
+* Create courses.
+* Delete courses.
+* View all users.
+* View all courses.
+* View overall system statistics.
+
+---
+
+## Authentication and Authorization
+
+The system uses JWT (JSON Web Tokens) for authentication.
+
+Features include:
+
+* Secure login system.
+* Password hashing using bcrypt.
+* Protected API routes.
+* Role-based access control.
+* Token verification middleware.
+
+Only authenticated users can access protected resources.
+
+---
+
+## Database Design
+
+### User Collection
+
+Stores information about all users.
+
+Fields:
+
+* name
+* email
+* password
+* role
+
+Possible roles:
+
+* student
+* professor
+* admin
+
+### Course Collection
+
+Stores course information.
+
+Fields:
+
+* courseName
+* courseCode
+* description
+* semester
+* maxStudents
+* professor
+
+### Enrollment Collection
+
+Stores student enrollments.
+
+Fields:
+
+* student
+* course
+
+This design allows one student to enroll in multiple courses and one course to contain multiple students.
+
+---
+
+## Main Features
+
+### User Management
+
+* Create users
+* Delete users
+* Role assignment
+* Authentication
+
+### Course Management
+
+* Create courses
+* Delete courses
+* View all courses
+* Assign professors to courses
+
+### Enrollment System
+
+* Student enrollment
+* Enrollment tracking
+* View enrolled students
+
+### Dashboard System
+
+Separate dashboards for:
+
+* Students
+* Professors
+* Administrators
+
+---
+
+## API Endpoints
+
+### Authentication
+
+POST /api/auth/register
+
+Creates a new user.
+
+POST /api/auth/login
+
+Authenticates a user and returns a JWT token.
+
+---
+
+### Courses
+
+GET /api/courses
+
+Returns all courses.
+
+POST /api/courses
+
+Creates a new course.
+
+DELETE /api/courses/:id
+
+Deletes a course.
+
+GET /api/courses/:id/students
+
+Returns students enrolled in a specific course.
+
+---
+
+### Enrollment
+
+POST /api/enrollments
+
+Enrolls a student in a course.
+
+GET /api/enrollments
+
+Returns enrollment information.
+
+---
+
+### Administration
+
+GET /api/admin/users
+
+Returns all users.
+
+DELETE /api/admin/user/:id
+
+Deletes a user.
+
+GET /api/admin/stats
+
+Returns system statistics.
+
+---
+
+
+## Testing
+
+The backend API was tested using Postman.
+
+Tested functionality includes:
+
+* User authentication
+* Course creation
+* Course deletion
+* User management
+* Enrollment operations
+* Role-based authorization
+
+---
+
+## Challenges Faced
+
+During development several technical challenges were encountered:
+
+* MongoDB connection configuration
+* JWT authentication setup
+* Role-based authorization logic
+* Frontend and backend integration
+* Handling protected routes
+* Database validation errors
+* Git and GitHub repository management
+
+These challenges were resolved through debugging, testing, and iterative improvements.
+
+---
+
+## Future Improvements
+
+Potential future enhancements include:
+
+* Course editing functionality
+* Student profile management
+* Search and filtering system
+* Email notifications
+* Course schedules
+* Attendance tracking
+* Grade management
+* Dashboard analytics
+* Deployment to cloud platforms
+
+---
+
+## Learning Outcomes
+
+This project demonstrates knowledge of:
+
+* REST API development
+* MongoDB database design
+* Express.js backend architecture
+* React frontend development
+* Authentication and authorization
+* CRUD operations
+* Role-based systems
+* Git version control
+* Full-stack application development
+
+
+
